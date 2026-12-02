@@ -1,0 +1,241 @@
+<template>
+	<view class="page">
+		<view class="status-bar-placeholder"></view>
+		<view class="top-nav">
+			<view class="nav-left">
+				<text class="menu-icon">≡</text>
+				<text class="title">RORO</text>
+			</view>
+			<view class="nav-right">
+				<view class="icon-box">
+					<text class="icon">🔔</text>
+					<view class="red-dot"></view>
+				</view>
+				<view class="icon-box">
+					<text class="icon">✉️</text>
+				</view>
+				<view class="avatar">
+					<image src="/static/avatar.png" mode="aspectFill"></image>
+				</view>
+			</view>
+		</view>
+		<view class="device-row">
+			<view class="device-left">
+				<text class="clock">🕒</text>
+				<text>腕表已连接 | 90%</text>
+			</view>
+			<view class="dot-group">
+				<view class="dot red"></view>
+				<view class="dot yellow"></view>
+			</view>
+		</view>
+		<card-swiper :imgList="cardImgArr"></card-swiper>
+		<view style="margin-top: 7vh;" class="call-btn" @click="startCall">
+			<text class="call-text">📞 和RORO聊聊天 ~</text>
+		</view>
+		<view class="float-group">
+			<view class="float-btn mic">🎤</view>
+			<view class="float-btn ai">🤖</view>
+		</view>
+		<custom-tabbar :current="tabIndex" @change="onTabChange"></custom-tabbar>
+	</view>
+</template>
+<script>
+	import customTabbar from '@/pages/component/below-menu.vue'
+	import cardSwiper from '@/pages/component/card-swiper.vue'
+	export default {
+		components: {
+			cardSwiper,
+			customTabbar
+		},
+		data() {
+			return {
+				tabIndex: 0,
+				cardImgArr: [{
+						id: 1,
+						src: "/static/card/card1.png"
+					},
+					{
+						id: 2,
+						src: "/static/card/card2.png"
+					},
+					{
+						id: 3,
+						src: "/static/card/card3.png"
+					}
+				]
+			}
+		},
+		methods: {
+			// 【修复跳转】对应 below-menu 顺序：0首页，1社区，2发布
+			onTabChange(index) {
+				// 先更新激活下标，tab高亮才会同步
+				this.tabIndex = index
+				if (index === 0) {
+					// 当前就是首页，滚动到顶部
+					uni.pageScrollTo({
+						scrollTop: 0
+					})
+				} else if (index === 1) {
+					// 跳社区
+					uni.switchTab({
+						url: "/pages/community/community",
+						success: () => {
+							console.log('跳转社区成功')
+						},
+						fail: (err) => {
+							console.error('跳转失败：', err)
+						}
+					})
+				} else if (index === 2) {
+					console.log('点击发布按钮')
+				}
+			},
+			startCall() {
+				console.log("开始数字人通话")
+			}
+		}
+	}
+</script>
+<style scoped>
+	.page {
+		background-color: #f7f8fa;
+		min-height: 100vh;
+		padding-bottom: 180rpx;
+	}
+
+	.status-bar-placeholder {
+		width: 100%;
+		height: 60rpx;
+	}
+
+	.top-nav {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 10rpx 30rpx 12rpx;
+	}
+
+	.nav-left {
+		display: flex;
+		align-items: center;
+		gap: 16rpx;
+	}
+
+	.menu-icon {
+		font-size: 40rpx;
+		font-weight: bold;
+	}
+
+	.title {
+		font-size: 52rpx;
+		font-weight: bold;
+	}
+
+	.nav-right {
+		display: flex;
+		align-items: center;
+		gap: 24rpx;
+	}
+
+	.icon-box {
+		position: relative;
+		font-size: 36rpx;
+	}
+
+	.red-dot {
+		position: absolute;
+		top: -4rpx;
+		right: -4rpx;
+		width: 16rpx;
+		height: 16rpx;
+		background: #ff3333;
+		border-radius: 50%;
+	}
+
+	.avatar {
+		width: 64rpx;
+		height: 64rpx;
+		border-radius: 50%;
+		overflow: hidden;
+	}
+
+	.avatar image {
+		width: 100%;
+		height: 100%;
+	}
+
+	.device-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0 30rpx 24rpx;
+		font-size: 26rpx;
+		color: #666;
+	}
+
+	.device-left {
+		display: flex;
+		align-items: center;
+		gap: 8rpx;
+	}
+
+	.dot-group {
+		display: flex;
+		gap: 12rpx;
+	}
+
+	.dot {
+		width: 20rpx;
+		height: 20rpx;
+		border-radius: 50%;
+	}
+
+	.dot.red {
+		background: #ff4d4f;
+	}
+
+	.dot.yellow {
+		background: #ffc53d;
+	}
+
+	.call-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12rpx;
+		width: 460rpx;
+		height: 76rpx;
+		margin: 0 auto;
+		background: #000000;
+		color: #fff;
+		border-radius: 999rpx;
+		font-size: 28rpx;
+	}
+
+	.float-group {
+		position: fixed;
+		right: 30rpx;
+		top: 420rpx;
+		display: flex;
+		flex-direction: column;
+		gap: 20rpx;
+	}
+
+	.float-btn {
+		width: 72rpx;
+		height: 72rpx;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 32rpx;
+	}
+
+	.float-btn.ai {
+		background: linear-gradient(135deg, #7b61ff, #4020b3);
+		color: #fff;
+	}
+</style>
